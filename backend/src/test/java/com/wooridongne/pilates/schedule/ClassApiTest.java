@@ -1,6 +1,8 @@
 package com.wooridongne.pilates.schedule;
 
+import java.time.DayOfWeek;
 import java.time.LocalDate;
+import java.time.temporal.TemporalAdjusters;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -88,10 +90,29 @@ class ClassApiTest {
                 .andExpect(jsonPath("$[3].remainingSeats").value(5));
     }
 
+    // day는 서버를 시작한 다음 날이다. 그 주의 월요일을 기준으로 하면 일요일 실행 때 한 주가 밀린다.
+    private LocalDate nextWeekSunday() {
+        return day.minusDays(1).with(TemporalAdjusters.nextOrSame(DayOfWeek.SUNDAY)).plusWeeks(1);
+    }
+
     @Test
-    void returnsEmptyListOnDayWithoutClasses() throws Exception {
+    void returnsFourDailyClassesFromDayAfterTomorrowThroughNextSunday() throws Exception {
+        for (LocalDate date = day.plusDays(1); !date.isAfter(nextWeekSunday()); date = date.plusDays(1)) {
+            mvc.perform(get("/api/classes").header("X-Member-Id", "HJ001")
+                            .param("date", date.toString()))
+                    .andExpect(status().isOk())
+                    .andExpect(jsonPath("$.length()").value(4))
+                    .andExpect(jsonPath("$[0].startsAt").value(date + "T09:00:00+09:00"))
+                    .andExpect(jsonPath("$[1].startsAt").value(date + "T11:00:00+09:00"))
+                    .andExpect(jsonPath("$[2].startsAt").value(date + "T15:00:00+09:00"))
+                    .andExpect(jsonPath("$[3].startsAt").value(date + "T19:00:00+09:00"));
+        }
+    }
+
+    @Test
+    void returnsEmptyListOnMondayAfterNextWeek() throws Exception {
         mvc.perform(get("/api/classes").header("X-Member-Id", "HJ001")
-                        .param("date", day.plusDays(1).toString()))
+                        .param("date", nextWeekSunday().plusDays(1).toString()))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$").isArray())
                 .andExpect(jsonPath("$.length()").value(0));

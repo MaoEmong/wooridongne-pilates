@@ -45,10 +45,20 @@ try {
     $pass = Invoke-RestMethod "$url/pass" -Headers $headers
     $before = Invoke-RestMethod "$url/reservations" -Headers $headers
     if ($pass.remainingCount -ne 1 -or $before.Count -ne 0) { throw 'Unexpected initial data' }
-    $new = Invoke-RestMethod "$url/reservations" -Method Post -Headers $headers -ContentType 'application/json' -Body '{"classId":2}'
+    # 한국 날짜 기준으로 다음 주 일요일의 마지막 수업까지 예약하고 취소할 수 있어야 한다.
+    $today = [DateTimeOffset]::UtcNow.ToOffset([TimeSpan]::FromHours(9)).Date
+    $lastDay = $today.AddDays(7 + (7 - [int]$today.DayOfWeek) % 7).ToString('yyyy-MM-dd')
+    $schedule = "$url/classes?date=$lastDay"
+    $classes = Invoke-RestMethod $schedule -Headers $headers
+    if ($classes.Count -ne 4 -or $classes[3].remainingSeats -ne 6) { throw 'Unexpected Sunday schedule' }
+    $body = @{classId=$classes[3].classId} | ConvertTo-Json
+    $new = Invoke-RestMethod "$url/reservations" -Method Post -Headers $headers -ContentType 'application/json' -Body $body
     $after = Invoke-RestMethod "$url/reservations" -Headers $headers
     if ($after.Count -ne 1 -or $after[0].reservationId -ne $new.reservationId) { throw 'Booking failed' }
-    'PASS: HJ002 started with 1 use and 0 bookings, then booked class 2'
+    if ((Invoke-RestMethod $schedule -Headers $headers)[3].remainingSeats -ne 5) { throw 'Seat not taken' }
+    $null = Invoke-RestMethod "$url/reservations/$($new.reservationId)" -Method Delete -Headers $headers
+    if ((Invoke-RestMethod $schedule -Headers $headers)[3].remainingSeats -ne 6) { throw 'Seat not restored' }
+    "PASS: HJ002 booked and cancelled on $lastDay at 19:00, seats 6 -> 5 -> 6"
 } finally {
     # 같은 이름의 다른 실행 창은 건드리지 않는다.
     Get-Process -Name $exe.BaseName -ErrorAction SilentlyContinue |

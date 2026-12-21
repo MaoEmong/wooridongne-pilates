@@ -20,6 +20,18 @@ INSERT INTO classes (starts_at, instructor, capacity) VALUES
     (CURRENT_DATE + 1 + TIME '15:00:00', '김하늘', 2),
     (CURRENT_DATE + 1 + TIME '19:00:00', '박지민', 6);
 
+-- 내일의 네 수업을 오늘부터 다음 주 일요일까지 반복한다. 월요일은 1, 일요일은 7이다.
+-- 이미 넣은 내일 일정과 취소 마감 예시 수업(1번)에 겹치는 시각은 건너뛴다.
+INSERT INTO classes (starts_at, instructor, capacity)
+SELECT DATEADD('DAY', d.x - 1, c.starts_at), c.instructor, c.capacity
+FROM SYSTEM_RANGE(0, 14 - ISO_DAY_OF_WEEK(CURRENT_DATE)) d
+CROSS JOIN classes c
+WHERE c.class_id BETWEEN 2 AND 5
+  AND d.x <> 1
+  AND DATEADD('DAY', d.x - 1, c.starts_at) <>
+      (SELECT DATE_TRUNC('MINUTE', starts_at) FROM classes WHERE class_id = 1)
+ORDER BY 1;
+
 INSERT INTO reservations (member_id, class_id) VALUES
     ('HJ001', 1),
     ('HJ005', 3),

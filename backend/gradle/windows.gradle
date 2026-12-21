@@ -19,7 +19,7 @@ tasks.register('windowsApp', Exec) {
     commandLine new File(System.getProperty('java.home'), 'bin/jpackage.exe'),
             '--type', 'app-image',
             '--name', title,
-            '--app-version', '1.0.0',
+            '--app-version', '1.0.1',
             '--icon', appIcon,
             '--input', inputDir.get().asFile,
             '--dest', outputDir.get().asFile,

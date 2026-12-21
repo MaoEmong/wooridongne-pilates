@@ -1,5 +1,9 @@
+$ .\gradlew.bat --console=plain test --rerun-tasks
+BUILD SUCCESSFUL in 22s
+4 actionable tasks: 4 executed
+
 $ .\gradlew.bat --console=plain windowsZip -Pweb
-> Task :compileJava
+> Task :compileJava UP-TO-DATE
 > Task :buildFlutterWeb
 √ Built build\web
 > Task :processResources
@@ -9,15 +13,11 @@ $ .\gradlew.bat --console=plain windowsZip -Pweb
 > Task :prepareWindowsJar
 > Task :windowsApp
 > Task :windowsZip
-BUILD SUCCESSFUL in 1m
-8 actionable tasks: 8 executed
-
-$ .\gradlew.bat --console=plain test --rerun-tasks
-BUILD SUCCESSFUL in 13s
-4 actionable tasks: 4 executed
+BUILD SUCCESSFUL in 1m 16s
+8 actionable tasks: 7 executed, 1 up-to-date
 
 $ .\src\test\windows\verify.ps1
 PASS: default browser loaded main.dart.js
 PASS: bundled runtime/bin/server/jvm.dll
-PASS: HJ002 started with 1 use and 0 bookings, then booked class 2
+PASS: HJ002 booked and cancelled on 2027-01-03 at 19:00, seats 6 -> 5 -> 6
 PASS: window closed, app exited and server port released
