@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="624" viewBox="0 0 1000 624" role="img" aria-labelledby="title desc">
+  <title id="title">우리동네 필라테스 데이터 관계도</title>
+  <desc id="desc">회원은 이용권을 최대 한 장 가진다. 예약 한 건은 이용권 한 장과 수업 하나에 연결된다. 같은 회원과 수업의 조합은 한 번만 저장된다.</desc>
+  <style>
+    text { font: 18px "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; fill: #152439 }
+    .card { fill: #fff; stroke: #becfe6; stroke-width: 1.5 }
+    .head { fill: #eaf2fc }
+    .name { font-size: 21px; font-weight: bold; fill: #1d49ab }
+    .table { font-size: 18px; font-weight: bold; fill: #30435d; text-anchor: end }
+    .key { font-size: 16px; font-weight: bold; fill: #2254c4 }
+    .type { font-size: 16px; fill: #50617b; text-anchor: end }
+    .rule { stroke: #dfe6f1; fill: none }
+    .link { stroke: #2254c4; stroke-width: 2; fill: none; stroke-linejoin: round }
+    .count { font-size: 17px; font-weight: bold; fill: #1d49ab; text-anchor: middle }
+    .note { font-size: 16px; fill: #30435d }
+  </style>
+  <rect width="1000" height="624" fill="#f7faff"/>
+
+  <g id="members" transform="translate(24 24)">
+    <rect class="card" width="404" height="96" rx="9"/>
+    <path class="head" d="M1 52V9Q1 1 9 1H395Q403 1 403 9V52Z"/>
+    <text class="name" x="18" y="34">회원</text>
+    <text class="table" x="386" y="33">members</text>
+    <text class="key" x="16" y="80">PK</text>
+    <text x="86" y="80">member_id</text>
+    <text class="type" x="388" y="80">VARCHAR(5)</text>
+  </g>
+
+  <g id="passes" transform="translate(572 24)">
+    <rect class="card" width="404" height="184" rx="9"/>
+    <path class="head" d="M1 52V9Q1 1 9 1H395Q403 1 403 9V52Z"/>
+    <text class="name" x="18" y="34">이용권</text>
+    <text class="table" x="386" y="33">passes</text>
+    <path class="rule" d="M1 96H403M1 140H403"/>
+    <text class="key" x="16" y="80">PK, FK</text>
+    <text x="86" y="80">member_id</text>
+    <text class="type" x="388" y="80">VARCHAR(5)</text>
+    <text x="86" y="124">remaining_count</text>
+    <text class="type" x="388" y="124">INTEGER</text>
+    <text x="86" y="168">expires_on</text>
+    <text class="type" x="388" y="168">DATE</text>
+  </g>
+
+  <g id="classes" transform="translate(24 308)">
+    <rect class="card" width="404" height="228" rx="9"/>
+    <path class="head" d="M1 52V9Q1 1 9 1H395Q403 1 403 9V52Z"/>
+    <text class="name" x="18" y="34">수업</text>
+    <text class="table" x="386" y="33">classes</text>
+    <path class="rule" d="M1 96H403M1 140H403M1 184H403"/>
+    <text class="key" x="16" y="80">PK</text>
+    <text x="86" y="80">class_id</text>
+    <text class="type" x="388" y="80">BIGINT</text>
+    <text x="86" y="124">starts_at</text>
+    <text class="type" x="388" y="124">TIMESTAMP</text>
+    <text x="86" y="168">instructor</text>
+    <text class="type" x="388" y="168">VARCHAR(50)</text>
+    <text x="86" y="212">capacity</text>
+    <text class="type" x="388" y="212">INTEGER</text>
+  </g>
+
+  <g id="reservations" transform="translate(572 308)">
+    <rect class="card" width="404" height="288" rx="9"/>
+    <path fill="#2254c4" d="M0 52V9Q0 0 9 0H395Q404 0 404 9V52Z"/>
+    <text class="name" style="fill:white" x="18" y="34">예약</text>
+    <text class="table" style="fill:white" x="386" y="33">reservations</text>
+    <path class="rule" d="M1 96H403M1 140H403M1 184H403M1 228H403"/>
+    <text class="key" x="16" y="80">PK</text>
+    <text x="86" y="80">reservation_id</text>
+    <text class="type" x="388" y="80">BIGINT</text>
+    <text class="key" x="16" y="124">FK</text>
+    <text x="86" y="124">member_id</text>
+    <text class="type" x="388" y="124">VARCHAR(5)</text>
+    <text class="key" x="16" y="168">FK</text>
+    <text x="86" y="168">class_id</text>
+    <text class="type" x="388" y="168">BIGINT</text>
+    <text x="86" y="212">attended_at</text>
+    <text class="type" x="388" y="212">TIMESTAMP</text>
+    <text class="key" x="16" y="264">UNIQUE</text>
+    <text x="100" y="264">(member_id, class_id)</text>
+  </g>
+
+  <!-- 회원과 이용권, 이용권과 예약, 수업과 예약 -->
+  <g class="link">
+    <path d="M428 98H572 M438 89V107 M446 89V107 M561 89V107"/>
+    <circle cx="545" cy="98" r="6" fill="#f7faff"/>
+    <path d="M774 208V308 M765 218H783 M765 226H783 M764 308L774 291L784 308"/>
+    <circle cx="774" cy="280" r="6" fill="#f7faff"/>
+    <path d="M428 382H500V470H572 M438 373V391 M446 373V391 M572 460L555 470L572 480"/>
+    <circle cx="544" cy="470" r="6" fill="#f7faff"/>
+  </g>
+  <text class="count" x="443" y="78">1</text>
+  <text class="count" x="548" y="78">0..1</text>
+  <text class="count" x="798" y="228">1</text>
+  <text class="count" x="812" y="294">0..N</text>
+  <text class="count" x="443" y="362">1</text>
+  <text class="count" x="548" y="450">0..N</text>
+
+  <g transform="translate(40 166)">
+    <text class="key" y="0">PK</text><text class="note" x="70" y="0">각 행을 구분하는 값</text>
+    <text class="key" y="33">FK</text><text class="note" x="70" y="33">다른 표와 연결하는 값</text>
+    <text class="key" y="66">0..1</text><text class="note" x="70" y="66">없거나 한 개</text>
+    <text class="key" y="99">0..N</text><text class="note" x="70" y="99">0건 이상</text>
+  </g>
+  <text class="note" x="40" y="573">같은 회원은 같은 수업에 한 번만 예약할 수 있다.</text>
+</svg>
