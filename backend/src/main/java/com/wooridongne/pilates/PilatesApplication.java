@@ -10,6 +10,11 @@ import org.springframework.context.annotation.Bean;
 @SpringBootApplication
 public class PilatesApplication {
     public static void main(String[] args) {
+        // Windows 실행 파일에서만 서버와 함께 작은 제어 창을 띄운다.
+        if (Boolean.getBoolean("pilates.desktop")) {
+            DesktopLauncher.start();
+            return;
+        }
         SpringApplication.run(PilatesApplication.class, args);
     }
 

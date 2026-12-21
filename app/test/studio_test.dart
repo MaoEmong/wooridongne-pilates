@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
@@ -62,6 +63,18 @@ Future<void> tap(WidgetTester tester, String label) async {
 }
 
 void main() {
+  test('웹은 브라우저의 서버 주소를 쓰고 Android 에뮬레이터는 개발 PC에 연결한다', () {
+    if (kIsWeb) {
+      expect(apiBaseUrl(), Uri.base.origin);
+      return;
+    }
+    addTearDown(() => debugDefaultTargetPlatformOverride = null);
+    debugDefaultTargetPlatformOverride = TargetPlatform.android;
+    expect(apiBaseUrl(), 'http://10.0.2.2:8080');
+    debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
+    expect(apiBaseUrl(), 'http://127.0.0.1:8080');
+  });
+
   testWidgets('회원 번호를 입력하기 전에는 서버에 요청하지 않고 미등록 회원은 거절한다', (tester) async {
     int calls = 0;
     await openApp(

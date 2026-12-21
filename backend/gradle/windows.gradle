@@ -1,0 +1,48 @@
+// Windows JDK 21의 jpackage로 Java 실행 환경과 웹 화면이 든 서버를 함께 배포한다.
+def title = '우리동네 필라테스'
+def inputDir = layout.buildDirectory.dir('windows/input')
+def outputDir = layout.buildDirectory.dir('windows/image')
+def appIcon = file('gradle/pilates.ico')
+
+tasks.register('prepareWindowsJar', Sync) {
+    from(tasks.named('bootJar'))
+    into inputDir
+    rename { 'studio.jar' }
+}
+
+tasks.register('windowsApp', Exec) {
+    dependsOn 'prepareWindowsJar'
+    inputs.dir(inputDir)
+    inputs.file(appIcon)
+    outputs.dir(outputDir)
+    workingDir projectDir
+    commandLine new File(System.getProperty('java.home'), 'bin/jpackage.exe'),
+            '--type', 'app-image',
+            '--name', title,
+            '--app-version', '1.0.0',
+            '--icon', appIcon,
+            '--input', inputDir.get().asFile,
+            '--dest', outputDir.get().asFile,
+            '--main-jar', 'studio.jar',
+            '--main-class', 'org.springframework.boot.loader.launch.JarLauncher',
+            '--java-options', '-Dpilates.desktop=true',
+            '--java-options', '-Djava.awt.headless=false'
+
+    // jpackage는 기존 실행 파일을 덮어쓰지 않으므로 이전 빌드 결과만 비운다.
+    doFirst {
+        def previous = outputDir.get().dir(title).asFile
+        if (previous.exists()) {
+            project.delete(previous)
+        }
+    }
+}
+
+tasks.register('windowsZip', Zip) {
+    group = 'build'
+    description = 'Windows 실행 파일과 내장 Java를 한 폴더로 압축합니다.'
+    dependsOn 'windowsApp'
+    from(outputDir)
+    from('gradle/실행방법.txt') { into title }
+    archiveFileName = 'wooridongne-pilates-windows-x64.zip'
+    destinationDirectory = layout.buildDirectory.dir('distributions')
+}

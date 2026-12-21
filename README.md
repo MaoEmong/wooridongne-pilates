@@ -2,17 +2,82 @@
 
 회원 번호로 로그인한 뒤 **내 이용권**, **수업 목록**, **내 예약** 세 화면에서 10회권을 확인하고 수업을 예약하거나 취소합니다. 수업을 예약하면 예약 가능 횟수가 줄고, 실제 이용권은 출석할 때 1회 차감됩니다.
 
-[데이터 표 설계](docs/04-database.md) · [API 명세와 오류 응답](docs/05-api.md) · [테스트 실행 결과](docs/06-test-results.md)
+**[Windows 실행용 ZIP 다운로드](https://github.com/MaoEmong/wooridongne-pilates/releases/download/v1.0.0/wooridongne-pilates-windows-x64.zip)** · [예시 회원 7명](#예시-회원-7명) · [데이터 표 설계](docs/04-database.md) · [API 명세와 오류 응답](docs/05-api.md) · [테스트 실행 결과](docs/06-test-results.md)
 
 | 로그인 | 내 이용권 | 수업 목록 | 내 예약 |
 | --- | --- | --- | --- |
 | ![회원 번호 입력](docs/images/app-login.png) | ![잔여 7회, 예약 중 2건, 예약 가능 5회](docs/images/app-pass.png) | ![날짜별 수업과 남은 자리](docs/images/app-schedule.png) | ![수업별 취소 마감 시각](docs/images/app-bookings.png) |
 
-## 서버 실행
+## 1. Windows 실행 파일로 열기
 
-JDK 21과 Spring Boot 3.5.16을 사용합니다. 별도 설치 없이 같은 조건으로 시연할 수 있도록 H2 메모리 데이터베이스를 선택했습니다. 서버를 다시 시작하면 [예시 데이터](backend/src/main/resources/data.sql)로 초기화됩니다.
+Windows 64비트(x64)에서는 실행용 ZIP에 Java와 Flutter 웹 화면이 포함되어 있어 별도 설치가 필요 없습니다. GitHub의 **Code → Download ZIP**은 아래 2번에서 사용하는 소스 코드입니다.
 
-저장소 최상위 폴더에서 Windows PowerShell을 열고 실행합니다. 처음 실행할 때는 필요한 파일을 내려받으므로 인터넷 연결이 필요합니다.
+1. [실행용 ZIP 내려받기](https://github.com/MaoEmong/wooridongne-pilates/releases/download/v1.0.0/wooridongne-pilates-windows-x64.zip)를 눌러 압축을 모두 풉니다. [GitHub Releases](https://github.com/MaoEmong/wooridongne-pilates/releases/tag/v1.0.0)에서도 같은 파일을 받을 수 있습니다.
+2. `우리동네 필라테스` 폴더에서 **우리동네 필라테스.exe**를 두 번 클릭합니다. `app`과 `runtime` 폴더를 실행 파일과 함께 두세요.
+3. 서버가 준비되면 기본 브라우저가 열립니다. 회원 번호 `HJ001`을 입력하고 **로그인**을 누릅니다. 브라우저가 열리지 않으면 실행 창의 **브라우저 열기**를 누르거나 표시된 주소를 복사해 접속합니다.
+4. 사용을 마치면 **실행 창의 종료 또는 X**를 누릅니다. 서버도 함께 종료되고 다음 실행 시 예시 데이터로 돌아갑니다. 브라우저 탭만 닫으면 서버는 계속 실행됩니다.
+
+실행 파일은 이 PC에서만 접속할 수 있는 주소와 빈 포트를 자동으로 사용합니다. 출석을 직접 요청하려면 실행 창에 표시된 주소를 사용합니다.
+
+<details>
+<summary>Windows 실행용 ZIP을 직접 만드는 방법</summary>
+
+Windows x64에서 JDK 21과 Flutter SDK를 준비합니다. `JAVA_HOME`을 JDK 21 폴더로 지정하고 `flutter` 명령을 사용할 수 있는지 확인합니다. 기존 실행 창이 열려 있다면 먼저 종료합니다. 저장소 최상위 폴더에서 PowerShell을 열고 실행합니다.
+
+```powershell
+cd backend
+.\gradlew.bat windowsZip -Pweb
+```
+
+웹 화면과 서버를 빌드한 뒤 JDK의 `jpackage`로 Java 실행 환경을 포함합니다. 결과물은 `backend/build/distributions/wooridongne-pilates-windows-x64.zip`입니다.
+
+</details>
+
+## 2. 프로젝트를 내려받아 실행하기
+
+[저장소](https://github.com/MaoEmong/wooridongne-pilates)에서 **Code → Download ZIP**으로 내려받아 압축을 풀거나 다음 명령을 실행합니다.
+
+```shell
+git clone https://github.com/MaoEmong/wooridongne-pilates.git
+cd wooridongne-pilates
+```
+
+JDK 21과 Flutter SDK를 설치하고 터미널에서 `java -version`과 `flutter --version`이 동작하는지 확인합니다. Flutter 3.50.1, Dart 3.14.0, Spring Boot 3.5.16으로 검증했습니다. 처음 빌드할 때는 인터넷 연결이 필요합니다. 데이터베이스는 H2 메모리 방식을 사용해 설치할 필요가 없고, 서버를 재시작하면 [예시 데이터](backend/src/main/resources/data.sql)로 초기화됩니다.
+
+### 브라우저에서 실행
+
+저장소 최상위 폴더에서 PowerShell을 열고 실행합니다. Android SDK와 에뮬레이터는 필요 없습니다.
+
+```powershell
+cd backend
+.\gradlew.bat bootRun -Pweb
+```
+
+macOS와 Linux에서는 `backend` 폴더에서 `sh gradlew bootRun -Pweb`을 실행합니다. 서버 시작 메시지가 보이면 [http://localhost:8080](http://localhost:8080)을 엽니다. 터미널에서 **Ctrl+C**를 누르면 서버가 종료됩니다.
+
+`-Pweb`을 붙이면 Flutter 웹 화면을 빌드해 Spring Boot가 화면과 API를 같은 주소에서 제공합니다. 화면 코드 변경 후에는 명령을 다시 실행합니다. 8080번 포트를 이미 사용 중이라면 아래처럼 포트를 바꾸고 [http://localhost:18080](http://localhost:18080)을 엽니다.
+
+```powershell
+.\gradlew.bat bootRun -Pweb --args="--server.port=18080"
+```
+
+<details>
+<summary>웹 화면과 서버를 하나의 JAR 파일로 빌드하기</summary>
+
+`backend` 폴더에서 실행합니다. JAR 파일에 화면과 글꼴, 화면을 그리는 데 필요한 파일이 함께 들어갑니다. 빌드가 끝나면 JDK 21이 있는 PC에서 두 번째 명령만으로 실행할 수 있습니다.
+
+```powershell
+.\gradlew.bat bootJar -Pweb
+java -jar build/libs/wooridongne-pilates-0.0.1-SNAPSHOT.jar
+```
+
+macOS와 Linux에서는 첫 줄을 `sh gradlew bootJar -Pweb`으로 바꿉니다. 브라우저에서 [http://localhost:8080](http://localhost:8080)을 엽니다.
+
+</details>
+
+### 서버 실행
+
+Android 앱으로 확인하거나 서버만 실행할 때 사용합니다. 위에서 웹 서버를 이미 실행했다면 이 단계를 건너뜁니다. 서버만 실행할 때는 JDK 21만 필요합니다.
 
 ```powershell
 cd backend
@@ -21,9 +86,9 @@ cd backend
 
 macOS와 Linux에서는 `backend` 폴더에서 `sh gradlew bootRun`을 실행합니다. 서버는 8080번 포트를 사용합니다.
 
-## Flutter 앱 실행
+### Flutter 앱 실행
 
-Flutter 3.50.1, Dart 3.14.0, Android SDK 36과 Android 11 에뮬레이터에서 확인했습니다. 서버를 실행한 상태에서 Android 에뮬레이터를 켜고 저장소 최상위 폴더에 새 터미널을 엽니다.
+Android SDK 36과 Android 11 에뮬레이터에서 확인했습니다. 서버를 실행한 상태에서 Android 에뮬레이터를 켜고 저장소 최상위 폴더에 새 터미널을 엽니다.
 
 ```shell
 cd app
@@ -33,23 +98,33 @@ flutter run
 
 기기가 여러 개면 Android 에뮬레이터를 선택합니다. 기본 서버 주소는 `http://10.0.2.2:8080`입니다. 주소를 변경할 때는 `flutter run --dart-define=API_BASE_URL=http://호스트:포트`를 사용합니다. 주소 끝에 `/api`를 붙이지 않습니다. iOS 빌드는 검증하지 않았습니다.
 
-### 예약과 취소 확인
+## 예시 회원 7명
+
+비밀번호 없이 회원 번호만 입력하면 됩니다. **내 이용권** 오른쪽 위에서 로그아웃하면 다른 회원으로 바꿀 수 있습니다.
+
+아래는 [서버를 처음 켰을 때의 상태](backend/src/main/resources/data.sql)입니다. 날짜는 서버를 시작한 날의 한국 시간 기준입니다. `HJ004`를 제외한 회원의 이용권은 모두 30일 뒤에 만료됩니다.
+
+| 회원 번호 | 잔여 횟수 | 예약 중 | 추가 예약 가능 | 확인할 내용 |
+| --- | ---: | ---: | ---: | --- |
+| `HJ001` | 7회 | 2건 | 5회 | 서버 시작 2시간 뒤 수업은 취소 기한이 지났고, 내일 19시 수업은 취소할 수 있습니다. |
+| `HJ002` | 1회 | 0건 | 1회 | 마지막 1회를 예약하면 다른 수업에 ‘예약 불가’가 표시됩니다. 취소하면 다시 예약할 수 있습니다. |
+| `HJ003` | 0회 | 0건 | 0회 | 이용권을 모두 써서 빈자리가 있어도 예약할 수 없습니다. |
+| `HJ004` | 3회 | 0건 | 만료 | 어제 만료된 이용권입니다. 3회가 남아 있어도 ‘이용권 만료’가 표시됩니다. |
+| `HJ005` | 10회 | 1건 | 9회 | 내일 11시 수업을 예약했습니다. 이 회원에게는 ‘예약됨’, 예약하지 않은 회원에게는 ‘마감’으로 표시됩니다. |
+| `HJ006` | 10회 | 1건 | 9회 | `HJ005`와 함께 내일 11시 수업의 정원 2명을 채웠습니다. 예약을 취소하면 한 자리가 생깁니다. |
+| `HJ007` | 10회 | 1건 | 9회 | 내일 15시 수업을 예약했습니다. 정원 2명 중 한 자리가 남아 있어 다른 회원으로 마지막 자리를 예약해 볼 수 있습니다. |
+
+회원끼리 수업의 빈자리를 공유합니다. 로그인할 회원을 바꿔도 예약과 취소가 유지되며, 서버를 다시 시작하면 위 상태로 돌아갑니다.
+
+## 예약과 취소 확인
 
 1. `HJ001`로 로그인합니다. 초기 상태는 잔여 7회, 예약 중 2건, 예약 가능 5회입니다.
 2. **수업 목록**에서 서버를 시작한 날의 다음 날을 선택합니다. 오전 9시 수업을 예약하면 예약 가능 횟수가 4회로 줄어듭니다.
 3. **내 예약**에서 같은 수업을 취소하면 예약 가능 횟수가 다시 5회가 됩니다. 아직 출석하지 않아 이용권은 7회 그대로입니다.
 
-**내 이용권** 오른쪽 위에서 로그아웃하면 다른 번호로 확인할 수 있습니다. 비밀번호 없이 [회원 번호 7개](docs/04-database.md#예시-회원-7명)로 구분합니다.
-
-| 회원 번호 | 빈자리가 있는 수업에서 확인할 내용 |
-| --- | --- |
-| `HJ002` | 마지막 1회를 예약하면 다른 수업은 ‘예약 불가’로 바뀌고 취소하면 다시 예약할 수 있습니다. |
-| `HJ003` | 잔여 0회이므로 예약 버튼 자리에 ‘예약 불가’가 표시됩니다. |
-| `HJ004` | 잔여 3회가 있어도 ‘이용권 만료’가 표시됩니다. |
-
 ## 출석과 중복 차감 확인
 
-출석은 예약 번호로 서버에 직접 요청합니다. 서버를 새로 시작한 뒤 `HJ001`의 1번 예약에 두 번 출석을 요청하고 이용권을 조회합니다. macOS와 Linux에서는 `curl.exe`를 `curl`로 바꿉니다.
+출석은 예약 번호로 서버에 직접 요청합니다. 서버를 새로 시작한 뒤 `HJ001`의 1번 예약에 두 번 출석을 요청하고 이용권을 조회합니다. 다른 포트를 사용했다면 아래의 `8080`을 해당 번호로 바꿉니다. macOS와 Linux에서는 `curl.exe`를 `curl`로 바꿉니다.
 
 ```powershell
 curl.exe -X PUT http://localhost:8080/api/reservations/1/attendance
@@ -77,7 +152,7 @@ curl.exe -H "X-Member-Id: HJ001" http://localhost:8080/api/pass
 
 서버는 `backend` 폴더에서 `.\gradlew.bat test` 또는 `sh gradlew test`를 실행합니다. 앱은 `app` 폴더에서 `flutter analyze`와 `flutter test`를 실행합니다.
 
-2026년 12월 21일에 **서버 91건과 앱 13건이 모두 통과**했습니다. [실행 기록과 재현 방법](docs/06-test-results.md)에 측정값을 남겼습니다.
+2026년 12월 21일에 **서버 91건과 앱 14건이 모두 통과**했습니다. [실행 기록과 재현 방법](docs/06-test-results.md)에 측정값과 Chrome에서 실제 서버에 연결해 확인한 결과를 남겼습니다.
 
 | 검증 항목 | 확인 결과 |
 | --- | --- |
@@ -97,7 +172,7 @@ curl.exe -H "X-Member-Id: HJ001" http://localhost:8080/api/pass
 | --- | --- |
 | 직접 결정 | 구현 범위, H2 사용, 예약 가능 횟수와 만료일 기준, 회원 번호 형식, 스카이 블루 디자인 |
 | 직접 검토 | 앱을 실행해 회원 번호 입력 화면 누락을 확인하고, 잔여 횟수와 예약 가능 횟수를 구분해 표시하도록 요청했습니다. 예약할 수 없는 회원에게는 버튼 대신 사유를 표시하도록 결정했습니다. |
-| AI가 작성·수정 | Codex가 Spring Boot 서버, Flutter 앱, 데이터 표와 예시 데이터, 자동 테스트, 실행 문서를 작성하고 검토 의견을 반영했습니다. 화면 시안 제작에는 Hallmark를 활용했습니다. |
+| AI가 작성·수정 | Codex가 Spring Boot 서버, Flutter 앱, 웹 빌드와 서버 연결, Windows 실행 프로그램, 데이터 표와 예시 데이터, 자동 테스트, 실행 문서를 작성하고 검토 의견을 반영했습니다. 화면 시안 제작에는 Hallmark를 활용했습니다. |
 | 직접 작성·수정한 코드 | 없음 |
 
 ### 픽셀 오피스를 사용하지 않은 이유
@@ -106,4 +181,4 @@ curl.exe -H "X-Member-Id: HJ001" http://localhost:8080/api/pass
 
 ## 작업 시간
 
-2026년 12월 21일에 구현과 검증, 제출 문서 정리에 약 1시간이 걸렸습니다. [단계별 작업 기록](docs/02-records.md#개발-기록)을 기준으로 합산했으며 사전 기획, 시안 제작, 코드 설명 시간은 제외했습니다.
+2026년 12월 21일에 앱과 서버 구현, 검증 및 문서 정리에 약 1시간, 웹 실행 지원과 검증에 약 9분, Windows 실행 파일 제작과 검증에 약 10분이 걸렸습니다. [단계별 작업 기록](docs/02-records.md#개발-기록)을 기준으로 총 약 1시간 19분이며 사전 기획, 시안 제작, 코드 설명 시간은 제외했습니다.

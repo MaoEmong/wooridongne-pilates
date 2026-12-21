@@ -1,5 +1,4 @@
-import 'dart:io';
-
+import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:http/http.dart' as http;
@@ -13,16 +12,19 @@ import 'schedule_view.dart';
 import 'studio_api.dart';
 import 'studio_date.dart';
 
-void main() {
-  // Android 에뮬레이터에서 10.0.2.2는 개발 PC를 가리킨다.
+// 웹은 페이지를 열어 준 Spring Boot 서버에 요청하므로 별도 주소 설정이 필요 없다.
+String apiBaseUrl() {
   const server = String.fromEnvironment('API_BASE_URL');
-  final host = Platform.isAndroid ? '10.0.2.2' : '127.0.0.1';
-  runApp(
-    PilatesApp(
-      client: http.Client(),
-      server: server.isEmpty ? 'http://$host:8080' : server,
-    ),
-  );
+  if (server.isNotEmpty) return server;
+  if (kIsWeb) return Uri.base.origin;
+  // Android 에뮬레이터에서 10.0.2.2는 개발 PC를 가리킨다.
+  return defaultTargetPlatform == TargetPlatform.android
+      ? 'http://10.0.2.2:8080'
+      : 'http://127.0.0.1:8080';
+}
+
+void main() {
+  runApp(PilatesApp(client: http.Client(), server: apiBaseUrl()));
 }
 
 class PilatesApp extends StatelessWidget {

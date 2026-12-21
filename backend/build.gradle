@@ -31,6 +31,24 @@ tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
 }
 
+// -Pweb을 지정한 경우에만 Flutter 화면을 빌드해 서버와 같은 주소에서 제공한다.
+// 서버만 실행하거나 테스트할 때는 Flutter를 설치하지 않아도 된다.
+if (providers.gradleProperty('web').isPresent()) {
+    def webBuild = tasks.register('buildFlutterWeb', Exec) {
+        workingDir '../app'
+        def windows = System.getProperty('os.name').startsWith('Windows')
+        commandLine windows ? ['cmd', '/c', 'flutter.bat'] : ['flutter']
+        args 'build', 'web', '--release', '--no-web-resources-cdn'
+    }
+    tasks.named('processResources') {
+        dependsOn webBuild
+        from('../app/build/web') {
+            into 'static'
+        }
+    }
+    apply from: 'gradle/windows.gradle'
+}
+
 tasks.named('test') {
     useJUnitPlatform()
     // 서버가 해외에 있어도 한국의 수업 시각이 그대로 표시되는지 확인한다.
