@@ -1,0 +1,125 @@
+<testsuites tests="91" skipped="0" errors="0" failures="0">
+  <testsuite name="com.wooridongne.pilates.pass.PassApiTest" tests="12" skipped="0" failures="0" errors="0" timestamp="2026-12-21T06:40:18.467Z" time="0.741">
+    <properties />
+    <testcase name="memberWithoutPass()" classname="com.wooridongne.pilates.pass.PassApiTest" time="0.571" />
+    <testcase name="blankMemberId()" classname="com.wooridongne.pilates.pass.PassApiTest" time="0.007" />
+    <testcase name="validThroughExpiryDateInKorea()" classname="com.wooridongne.pilates.pass.PassApiTest" time="0.028" />
+    <testcase name="missingMemberId()" classname="com.wooridongne.pilates.pass.PassApiTest" time="0.005" />
+    <testcase name="[1] id=HJ001, remaining=7, days=30, expired=false" classname="com.wooridongne.pilates.pass.PassApiTest" time="0.031" />
+    <testcase name="[2] id=HJ002, remaining=1, days=30, expired=false" classname="com.wooridongne.pilates.pass.PassApiTest" time="0.007" />
+    <testcase name="[3] id=HJ003, remaining=0, days=30, expired=false" classname="com.wooridongne.pilates.pass.PassApiTest" time="0.007" />
+    <testcase name="[4] id=HJ004, remaining=3, days=-1, expired=true" classname="com.wooridongne.pilates.pass.PassApiTest" time="0.007" />
+    <testcase name="[5] id=HJ005, remaining=10, days=30, expired=false" classname="com.wooridongne.pilates.pass.PassApiTest" time="0.007" />
+    <testcase name="[6] id=HJ006, remaining=10, days=30, expired=false" classname="com.wooridongne.pilates.pass.PassApiTest" time="0.006" />
+    <testcase name="[7] id=HJ007, remaining=10, days=30, expired=false" classname="com.wooridongne.pilates.pass.PassApiTest" time="0.006" />
+    <testcase name="unknownMember()" classname="com.wooridongne.pilates.pass.PassApiTest" time="0.006" />
+  </testsuite>
+  <testsuite name="com.wooridongne.pilates.reservation.AttendanceApiTest" tests="13" skipped="0" failures="0" errors="0" timestamp="2026-12-21T06:40:20.253Z" time="0.624">
+    <properties />
+    <testcase name="retryStillSucceedsAfterUsingLastCredit()" classname="com.wooridongne.pilates.reservation.AttendanceApiTest" time="0.338" />
+    <testcase name="noCreditDoesNotRecordAttendance()" classname="com.wooridongne.pilates.reservation.AttendanceApiTest" time="0.019" />
+    <testcase name="attendanceLeavesSeatOccupiedAndRemovesPendingReservation()" classname="com.wooridongne.pilates.reservation.AttendanceApiTest" time="0.099" />
+    <testcase name="sequentialDuplicateDeductsOnlyOnce()" classname="com.wooridongne.pilates.reservation.AttendanceApiTest" time="0.02" />
+    <testcase name="differentReservationsOnTheSamePassEachDeductOnce()" classname="com.wooridongne.pilates.reservation.AttendanceApiTest" time="0.016" />
+    <testcase name="classAfterExpiryDoesNotRecordAttendance()" classname="com.wooridongne.pilates.reservation.AttendanceApiTest" time="0.011" />
+    <testcase name="[1] id=0" classname="com.wooridongne.pilates.reservation.AttendanceApiTest" time="0.034" />
+    <testcase name="[2] id=-1" classname="com.wooridongne.pilates.reservation.AttendanceApiTest" time="0.005" />
+    <testcase name="[3] id=1.5" classname="com.wooridongne.pilates.reservation.AttendanceApiTest" time="0.007" />
+    <testcase name="[4] id=abc" classname="com.wooridongne.pilates.reservation.AttendanceApiTest" time="0.006" />
+    <testcase name="cancelledReservationCannotBeAttended()" classname="com.wooridongne.pilates.reservation.AttendanceApiTest" time="0.027" />
+    <testcase name="simultaneousDuplicatesDeductOnlyOnce()" classname="com.wooridongne.pilates.reservation.AttendanceApiTest" time="0.013" />
+    <testcase name="lateRequestUsesClassDateForExpiry()" classname="com.wooridongne.pilates.reservation.AttendanceApiTest" time="0.011" />
+    <system-out>
+ATTEND sequential id=1 retry=+5min remaining=7-&gt;6-&gt;6 first=2026-12-21T17:40:20 retryResult=2026-12-21T17:40:20
+ATTEND concurrent id=1 requests=2 remaining=7-&gt;6 sameResponse=true stored=2026-12-21T17:40:20
+</system-out>
+  </testsuite>
+  <testsuite name="com.wooridongne.pilates.reservation.ReservationApiTest" tests="22" skipped="0" failures="0" errors="0" timestamp="2026-12-21T06:40:20.893Z" time="0.247">
+    <properties />
+    <testcase name="[1] memberId=HJ999, classId=2, code=MEMBER_NOT_FOUND" classname="com.wooridongne.pilates.reservation.ReservationApiTest" time="0.038" />
+    <testcase name="[2] memberId=HJ001, classId=999, code=CLASS_NOT_FOUND" classname="com.wooridongne.pilates.reservation.ReservationApiTest" time="0.01" />
+    <testcase name="[3] memberId=HJ008, classId=2, code=PASS_NOT_FOUND" classname="com.wooridongne.pilates.reservation.ReservationApiTest" time="0.007" />
+    <testcase name="acceptsClassOnExpiryDate()" classname="com.wooridongne.pilates.reservation.ReservationApiTest" time="0.029" />
+    <testcase name="[1] body=" classname="com.wooridongne.pilates.reservation.ReservationApiTest" time="0.006" />
+    <testcase name="[2] body={" classname="com.wooridongne.pilates.reservation.ReservationApiTest" time="0.004" />
+    <testcase name="[3] body={}" classname="com.wooridongne.pilates.reservation.ReservationApiTest" time="0.008" />
+    <testcase name="[4] body={&quot;classId&quot;:null}" classname="com.wooridongne.pilates.reservation.ReservationApiTest" time="0.004" />
+    <testcase name="[5] body={&quot;classId&quot;:0}" classname="com.wooridongne.pilates.reservation.ReservationApiTest" time="0.004" />
+    <testcase name="[6] body={&quot;classId&quot;:-1}" classname="com.wooridongne.pilates.reservation.ReservationApiTest" time="0.004" />
+    <testcase name="[7] body={&quot;classId&quot;:2.5}" classname="com.wooridongne.pilates.reservation.ReservationApiTest" time="0.007" />
+    <testcase name="[8] body={&quot;classId&quot;:&quot;abc&quot;}" classname="com.wooridongne.pilates.reservation.ReservationApiTest" time="0.004" />
+    <testcase name="reservesOneSeatWithoutDeductingPass()" classname="com.wooridongne.pilates.reservation.ReservationApiTest" time="0.022" />
+    <testcase name="attendedClassesDoNotCountAgainstRemainingUsesAgain()" classname="com.wooridongne.pilates.reservation.ReservationApiTest" time="0.009" />
+    <testcase name="requiresMemberId()" classname="com.wooridongne.pilates.reservation.ReservationApiTest" time="0.003" />
+    <testcase name="[1] memberId=HJ001, classId=5, code=ALREADY_RESERVED" classname="com.wooridongne.pilates.reservation.ReservationApiTest" time="0.009" />
+    <testcase name="[2] memberId=HJ005, classId=3, code=ALREADY_RESERVED" classname="com.wooridongne.pilates.reservation.ReservationApiTest" time="0.009" />
+    <testcase name="[3] memberId=HJ001, classId=3, code=CLASS_FULL" classname="com.wooridongne.pilates.reservation.ReservationApiTest" time="0.008" />
+    <testcase name="[4] memberId=HJ003, classId=2, code=NO_AVAILABLE_USES" classname="com.wooridongne.pilates.reservation.ReservationApiTest" time="0.009" />
+    <testcase name="[5] memberId=HJ004, classId=2, code=PASS_EXPIRED" classname="com.wooridongne.pilates.reservation.ReservationApiTest" time="0.007" />
+    <testcase name="cannotBookTwoClassesWithOneUseLeft()" classname="com.wooridongne.pilates.reservation.ReservationApiTest" time="0.015" />
+    <testcase name="rejectsClassAfterExpiryEvenIfPassIsValidToday()" classname="com.wooridongne.pilates.reservation.ReservationApiTest" time="0.007" />
+  </testsuite>
+  <testsuite name="com.wooridongne.pilates.reservation.ReservationCancellationApiTest" tests="17" skipped="0" failures="0" errors="0" timestamp="2026-12-21T06:40:21.763Z" time="0.325">
+    <properties />
+    <testcase name="canBookAgainAfterCancelling()" classname="com.wooridongne.pilates.reservation.ReservationCancellationApiTest" time="0.053" />
+    <testcase name="cannotCancelAnotherMembersReservation()" classname="com.wooridongne.pilates.reservation.ReservationCancellationApiTest" time="0.017" />
+    <testcase name="requiresMemberId()" classname="com.wooridongne.pilates.reservation.ReservationCancellationApiTest" time="0.006" />
+    <testcase name="cancellingOneMemberDoesNotRemoveAnotherBookingForSameClass()" classname="com.wooridongne.pilates.reservation.ReservationCancellationApiTest" time="0.018" />
+    <testcase name="[1] time=15:59:59" classname="com.wooridongne.pilates.reservation.ReservationCancellationApiTest" time="0.026" />
+    <testcase name="[2] time=16:00:00" classname="com.wooridongne.pilates.reservation.ReservationCancellationApiTest" time="0.023" />
+    <testcase name="cannotCancelAnAttendedReservation()" classname="com.wooridongne.pilates.reservation.ReservationCancellationApiTest" time="0.017" />
+    <testcase name="[1] id=0" classname="com.wooridongne.pilates.reservation.ReservationCancellationApiTest" time="0.006" />
+    <testcase name="[2] id=-1" classname="com.wooridongne.pilates.reservation.ReservationCancellationApiTest" time="0.004" />
+    <testcase name="[3] id=abc" classname="com.wooridongne.pilates.reservation.ReservationCancellationApiTest" time="0.006" />
+    <testcase name="[4] id=1.5" classname="com.wooridongne.pilates.reservation.ReservationCancellationApiTest" time="0.016" />
+    <testcase name="[1] time=16:00:01" classname="com.wooridongne.pilates.reservation.ReservationCancellationApiTest" time="0.02" />
+    <testcase name="[2] time=16:01:00" classname="com.wooridongne.pilates.reservation.ReservationCancellationApiTest" time="0.021" />
+    <testcase name="[3] time=18:59:59" classname="com.wooridongne.pilates.reservation.ReservationCancellationApiTest" time="0.02" />
+    <testcase name="rechecksDeadlineEvenIfListShowedCancellationWasPossible()" classname="com.wooridongne.pilates.reservation.ReservationCancellationApiTest" time="0.023" />
+    <testcase name="repeatedCancellationDoesNotReleaseAnotherSeat()" classname="com.wooridongne.pilates.reservation.ReservationCancellationApiTest" time="0.021" />
+    <testcase name="rejectsUnknownMember()" classname="com.wooridongne.pilates.reservation.ReservationCancellationApiTest" time="0.009" />
+    <system-out>
+CANCEL id=5 class=19:00:00 request=15:59:59 status=204 reservationRows=0
+CANCEL id=5 class=19:00:00 request=16:00:00 status=204 reservationRows=0
+CANCEL id=5 class=19:00:00 request=16:00:01 status=409 reservationRows=1
+CANCEL id=5 class=19:00:00 request=16:01:00 status=409 reservationRows=1
+CANCEL id=5 class=19:00:00 request=18:59:59 status=409 reservationRows=1
+</system-out>
+  </testsuite>
+  <testsuite name="com.wooridongne.pilates.reservation.ReservationConcurrencyTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-21T06:40:22.095Z" time="0.056">
+    <properties />
+    <testcase name="onlyOneMemberGetsLastSeat()" classname="com.wooridongne.pilates.reservation.ReservationConcurrencyTest" time="0.032" />
+    <testcase name="onlyOneClassCanUseLastPassCredit()" classname="com.wooridongne.pilates.reservation.ReservationConcurrencyTest" time="0.012" />
+    <testcase name="duplicateRequestsCreateOneReservation()" classname="com.wooridongne.pilates.reservation.ReservationConcurrencyTest" time="0.01" />
+  </testsuite>
+  <testsuite name="com.wooridongne.pilates.reservation.ReservationListApiTest" tests="12" skipped="0" failures="0" errors="0" timestamp="2026-12-21T06:40:22.158Z" time="0.087">
+    <properties />
+    <testcase name="cancellationDeadlineCanFallOnPreviousDay()" classname="com.wooridongne.pilates.reservation.ReservationListApiTest" time="0.01" />
+    <testcase name="newReservationAppearsInStartTimeOrder()" classname="com.wooridongne.pilates.reservation.ReservationListApiTest" time="0.012" />
+    <testcase name="rejectsBlankMemberId()" classname="com.wooridongne.pilates.reservation.ReservationListApiTest" time="0.004" />
+    <testcase name="requiresMemberId()" classname="com.wooridongne.pilates.reservation.ReservationListApiTest" time="0.004" />
+    <testcase name="showsOnlyOwnReservationEvenWhenSharingAClass()" classname="com.wooridongne.pilates.reservation.ReservationListApiTest" time="0.005" />
+    <testcase name="[1] time=15:59:59, expected=true" classname="com.wooridongne.pilates.reservation.ReservationListApiTest" time="0.007" />
+    <testcase name="[2] time=16:00:00, expected=true" classname="com.wooridongne.pilates.reservation.ReservationListApiTest" time="0.004" />
+    <testcase name="[3] time=16:00:01, expected=false" classname="com.wooridongne.pilates.reservation.ReservationListApiTest" time="0.004" />
+    <testcase name="returnsEmptyArrayWhenNoReservationsExist()" classname="com.wooridongne.pilates.reservation.ReservationListApiTest" time="0.009" />
+    <testcase name="showsLessonAndCancellationDetailsInKoreanTime()" classname="com.wooridongne.pilates.reservation.ReservationListApiTest" time="0.006" />
+    <testcase name="excludesAttendedReservations()" classname="com.wooridongne.pilates.reservation.ReservationListApiTest" time="0.007" />
+    <testcase name="rejectsUnknownMember()" classname="com.wooridongne.pilates.reservation.ReservationListApiTest" time="0.005" />
+  </testsuite>
+  <testsuite name="com.wooridongne.pilates.schedule.ClassApiTest" tests="12" skipped="0" failures="0" errors="0" timestamp="2026-12-21T06:40:22.263Z" time="0.069">
+    <properties />
+    <testcase name="[1] input=" classname="com.wooridongne.pilates.schedule.ClassApiTest" time="0.006" />
+    <testcase name="[2] input=2026-02-30" classname="com.wooridongne.pilates.schedule.ClassApiTest" time="0.006" />
+    <testcase name="[3] input=20261222" classname="com.wooridongne.pilates.schedule.ClassApiTest" time="0.004" />
+    <testcase name="[4] input=tomorrow" classname="com.wooridongne.pilates.schedule.ClassApiTest" time="0.006" />
+    <testcase name="memberIdIsRequired()" classname="com.wooridongne.pilates.schedule.ClassApiTest" time="0.004" />
+    <testcase name="sameSeatsButDifferentReservationsForAnotherMember()" classname="com.wooridongne.pilates.schedule.ClassApiTest" time="0.006" />
+    <testcase name="dateIsRequired()" classname="com.wooridongne.pilates.schedule.ClassApiTest" time="0.004" />
+    <testcase name="includesMidnightAndExcludesNextMidnight()" classname="com.wooridongne.pilates.schedule.ClassApiTest" time="0.006" />
+    <testcase name="attendedSeatIsNotVacant()" classname="com.wooridongne.pilates.schedule.ClassApiTest" time="0.006" />
+    <testcase name="unknownMember()" classname="com.wooridongne.pilates.schedule.ClassApiTest" time="0.004" />
+    <testcase name="returnsScheduleInTimeOrderWithRemainingSeats()" classname="com.wooridongne.pilates.schedule.ClassApiTest" time="0.006" />
+    <testcase name="returnsEmptyListOnDayWithoutClasses()" classname="com.wooridongne.pilates.schedule.ClassApiTest" time="0.003" />
+  </testsuite>
+</testsuites>

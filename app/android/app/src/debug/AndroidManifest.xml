@@ -1,0 +1,4 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- 로컬 Spring Boot 서버와 통신할 때 개발 빌드에서만 HTTP를 허용한다. -->
+    <application android:usesCleartextTraffic="true"/>
+</manifest>
